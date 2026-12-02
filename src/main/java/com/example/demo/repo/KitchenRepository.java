@@ -8,5 +8,6 @@ import java.util.Optional;
 
 public interface KitchenRepository extends JpaRepository<Kitchen, Long> {
     List<Kitchen> findByActiveTrueOrderBySortOrderAscNameAsc();
+    List<Kitchen> findAllByOrderBySortOrderAscNameAsc();
     Optional<Kitchen> findByNameIgnoreCase(String name);
 }

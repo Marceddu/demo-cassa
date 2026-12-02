@@ -23,7 +23,7 @@ public class StatsSnapshot {
     private long totalDishes;
 
     @Column(nullable = false, precision = 12, scale = 2)
-    private BigDecimal totalRevenue;
+    private BigDecimal totalRevenue = BigDecimal.ZERO;
 
     @Column(nullable = false)
     private long newOrders;
@@ -40,9 +40,29 @@ public class StatsSnapshot {
     @Column(nullable = false, columnDefinition = "TEXT")
     private String dishCounters;
 
+    private Long salesSessionId;
+
+    @Column(nullable = false, length = 20)
+    private String scope = "EVENT";
+
+    @Column(length = 120)
+    private String sessionName;
+
+    @Column(nullable = false)
+    private long cancelledOrders;
+
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal cancelledRevenue = BigDecimal.ZERO;
+
+    @Column(columnDefinition = "TEXT")
+    private String kitchenBreakdown;
+
     @PrePersist
     public void prePersist() {
         this.createdAt = OffsetDateTime.now();
+        if (this.scope == null) this.scope = "EVENT";
+        if (this.totalRevenue == null) this.totalRevenue = BigDecimal.ZERO;
+        if (this.cancelledRevenue == null) this.cancelledRevenue = BigDecimal.ZERO;
     }
 
     public Long getId() { return id; }
@@ -63,4 +83,16 @@ public class StatsSnapshot {
     public void setDoneOrders(long doneOrders) { this.doneOrders = doneOrders; }
     public String getDishCounters() { return dishCounters; }
     public void setDishCounters(String dishCounters) { this.dishCounters = dishCounters; }
+    public Long getSalesSessionId() { return salesSessionId; }
+    public void setSalesSessionId(Long salesSessionId) { this.salesSessionId = salesSessionId; }
+    public String getScope() { return scope; }
+    public void setScope(String scope) { this.scope = scope; }
+    public String getSessionName() { return sessionName; }
+    public void setSessionName(String sessionName) { this.sessionName = sessionName; }
+    public long getCancelledOrders() { return cancelledOrders; }
+    public void setCancelledOrders(long cancelledOrders) { this.cancelledOrders = cancelledOrders; }
+    public BigDecimal getCancelledRevenue() { return cancelledRevenue; }
+    public void setCancelledRevenue(BigDecimal cancelledRevenue) { this.cancelledRevenue = cancelledRevenue; }
+    public String getKitchenBreakdown() { return kitchenBreakdown; }
+    public void setKitchenBreakdown(String kitchenBreakdown) { this.kitchenBreakdown = kitchenBreakdown; }
 }

@@ -1,0 +1,28 @@
+app:
+  data-dir: ${java.io.tmpdir}/demo-test-data
+  backup-dir: ${java.io.tmpdir}/demo-test-backups
+  print:
+    enabled: false
+    auto-on-order: true
+    connect-timeout-ms: 500
+    io-timeout-ms: 500
+    max-attempts: 3
+    retry-delay-ms: 1000
+    poll-interval-ms: 60000
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:demo_test;DB_CLOSE_DELAY=-1
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+    locations: classpath:db/migration/common,classpath:db/migration/{vendor}

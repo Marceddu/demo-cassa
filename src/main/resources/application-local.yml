@@ -1,6 +1,20 @@
+app:
+  data-dir: ${APP_DATA_DIR:./data}
+  backup-dir: ${APP_BACKUP_DIR:${app.data-dir}/backups}
+  print:
+    enabled: ${PRINT_ENABLED:true}
+    default-host: ${PRINT_DEFAULT_HOST:192.168.1.10}
+    default-port: ${PRINT_DEFAULT_PORT:9100}
+    connect-timeout-ms: ${PRINT_CONNECT_TIMEOUT_MS:2000}
+    io-timeout-ms: ${PRINT_IO_TIMEOUT_MS:3000}
+    auto-on-order: ${PRINT_AUTO_ON_ORDER:true}
+    max-attempts: ${PRINT_MAX_ATTEMPTS:5}
+    retry-delay-ms: ${PRINT_RETRY_DELAY_MS:10000}
+    poll-interval-ms: ${PRINT_POLL_INTERVAL_MS:3000}
+
 spring:
   datasource:
-    url: jdbc:h2:file:./data/demo;DB_CLOSE_DELAY=-1;AUTO_RECONNECT=TRUE
+    url: jdbc:h2:file:${APP_DB_PATH:${app.data-dir}/demo};DB_CLOSE_DELAY=-1;AUTO_RECONNECT=TRUE
     driverClassName: org.h2.Driver
     username: sa
     password: ""
@@ -8,13 +22,13 @@ spring:
       maximum-pool-size: 10
   h2:
     console:
-      enabled: true
+      enabled: ${H2_CONSOLE_ENABLED:false}
       path: /h2-console
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
     show-sql: false
-    open-in-view: true
+    open-in-view: false
     properties:
       hibernate:
         jdbc:
@@ -27,6 +41,7 @@ spring:
     enabled: true
     baseline-on-migrate: true
     baseline-version: 0
+    locations: classpath:db/migration/common,classpath:db/migration/{vendor}
 
 logging:
   level:

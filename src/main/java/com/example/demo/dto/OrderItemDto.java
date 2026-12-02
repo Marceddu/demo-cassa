@@ -2,6 +2,9 @@ package com.example.demo.dto;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+
+import java.util.List;
 
 public class OrderItemDto {
     public Long id;
@@ -15,6 +18,8 @@ public class OrderItemDto {
     @Positive(message = "must be > 0")
     public Integer qty;
 
+    @Size(max = 1000, message = "must be <= 1000 characters")
     public String itemNote;
-    public java.util.List<Long> optionIds;
+
+    public List<Long> optionIds;
 }

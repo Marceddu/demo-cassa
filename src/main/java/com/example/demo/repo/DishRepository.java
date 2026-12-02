@@ -7,8 +7,9 @@ import java.util.List;
 import java.util.Optional;
 
 public interface DishRepository extends JpaRepository<Dish, Long> {
-    List<Dish> findByActiveTrueOrderByNameAsc();
+    List<Dish> findByActiveTrueAndArchivedFalseOrderByNameAsc();
+    List<Dish> findByArchivedFalseOrderByNameAsc();
     List<Dish> findAllByOrderByNameAsc();
     Optional<Dish> findByNameIgnoreCase(String name);
-    java.util.List<Dish> findByKitchenIdAndActiveTrueOrderByNameAsc(Long kitchenId);
+    List<Dish> findByKitchenIdAndActiveTrueAndArchivedFalseOrderByNameAsc(Long kitchenId);
 }
